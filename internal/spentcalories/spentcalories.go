@@ -10,11 +10,11 @@ import (
 )
 
 const (
-	lenStep                    = 0.65 // средняя длина шага в метрах
-	mInKm                      = 1000 // количество метров в километре
-	minInH                     = 60   // количество минут в часе
-	stepLengthCoefficient      = 0.45 // коэффициент для расчета длины шага на основе роста
-	walkingCaloriesCoefficient = 0.5  // коэффициент для расчета калорий при ходьбе
+	lenStep                    = 0.65
+	mInKm                      = 1000
+	minInH                     = 60
+	stepLengthCoefficient      = 0.45
+	walkingCaloriesCoefficient = 0.5
 )
 
 func parseTraining(data string) (int, string, time.Duration, error) {
@@ -27,12 +27,16 @@ func parseTraining(data string) (int, string, time.Duration, error) {
 	if err != nil {
 		return 0, "", 0, err
 	}
-	// Убрали проверку steps <= 0, так как её нет в ТЗ для этой функции. 
-	// Ошибку поймают функции RunningSpentCalories и WalkingSpentCalories.
+	if steps <= 0 {
+		return 0, "", 0, errors.New("количество шагов должно быть больше 0")
+	}
 
 	duration, err := time.ParseDuration(parts[2])
 	if err != nil {
 		return 0, "", 0, err
+	}
+	if duration <= 0 {
+		return 0, "", 0, errors.New("продолжительность должна быть больше 0")
 	}
 
 	return steps, parts[1], duration, nil
@@ -102,6 +106,7 @@ func TrainingInfo(data string, weight, height float64) (string, error) {
 	dist = distance(steps, height)
 	speed = meanSpeed(steps, height, duration)
 
-	return fmt.Sprintf("Тип тренировки: %s\nДлительность: %.2f ч.\nДистанция: %.2f км.\nСкорость: %.2f км/ч\nСожгли калорий: %.2f",
+	// Обратите внимание на \n в самом конце строки!
+	return fmt.Sprintf("Тип тренировки: %s\nДлительность: %.2f ч.\nДистанция: %.2f км.\nСкорость: %.2f км/ч\nСожгли калорий: %.2f\n",
 		activity, duration.Hours(), dist, speed, calories), nil
 }
