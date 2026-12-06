@@ -3,7 +3,6 @@ package daysteps
 import (
 	"errors"
 	"fmt"
-	"log"
 	"strconv"
 	"strings"
 	"time"
@@ -34,6 +33,10 @@ func parsePackage(data string) (int, time.Duration, error) {
 	if err != nil {
 		return 0, 0, err
 	}
+	// Добавлена проверка, которую требовали тесты
+	if duration <= 0 {
+		return 0, 0, errors.New("продолжительность должна быть больше 0")
+	}
 
 	return steps, duration, nil
 }
@@ -41,7 +44,7 @@ func parsePackage(data string) (int, time.Duration, error) {
 func DayActionInfo(data string, weight, height float64) string {
 	steps, duration, err := parsePackage(data)
 	if err != nil {
-		log.Println(err)
+		// Убрали log.Println, так как тесты ожидают пустой лог
 		return ""
 	}
 	if steps <= 0 {
@@ -53,10 +56,10 @@ func DayActionInfo(data string, weight, height float64) string {
 
 	calories, err := spentcalories.WalkingSpentCalories(steps, weight, height, duration)
 	if err != nil {
-		log.Println(err)
 		return ""
 	}
 
-	return fmt.Sprintf("Количество шагов: %d.\nДистанция составила %.2f км.\nВы сожгли %.2f ккал.",
+	// Добавлен символ \n в самом конце строки
+	return fmt.Sprintf("Количество шагов: %d.\nДистанция составила %.2f км.\nВы сожгли %.2f ккал.\n",
 		steps, distanceKm, calories)
 }
