@@ -27,7 +27,6 @@ func parseTraining(data string) (int, string, time.Duration, error) {
 	if err != nil {
 		return 0, "", 0, err
 	}
-	// Возвращаем проверку шагов, которую требовали тесты
 	if steps <= 0 {
 		return 0, "", 0, errors.New("количество шагов должно быть больше 0")
 	}
@@ -36,7 +35,6 @@ func parseTraining(data string) (int, string, time.Duration, error) {
 	if err != nil {
 		return 0, "", 0, err
 	}
-	// Добавлена проверка продолжительности, которую требовали тесты
 	if duration <= 0 {
 		return 0, "", 0, errors.New("продолжительность должна быть больше 0")
 	}
@@ -108,7 +106,7 @@ func TrainingInfo(data string, weight, height float64) (string, error) {
 	dist = distance(steps, height)
 	speed = meanSpeed(steps, height, duration)
 
-	// Добавлен символ \n в самом конце строки
+	// Обратите внимание на \n в самом конце строки!
 	return fmt.Sprintf("Тип тренировки: %s\nДлительность: %.2f ч.\nДистанция: %.2f км.\nСкорость: %.2f км/ч\nСожгли калорий: %.2f\n",
 		activity, duration.Hours(), dist, speed, calories), nil
 }
