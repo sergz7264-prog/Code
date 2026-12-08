@@ -88,7 +88,7 @@ func TrainingInfo(data string, weight, height float64) (string, error) {
 		return "", err
 	}
 
-	var calories, dist, speed float64
+	var calories float64
 
 	switch activity {
 	case "Бег":
@@ -103,10 +103,9 @@ func TrainingInfo(data string, weight, height float64) (string, error) {
 		return "", err
 	}
 
-	dist = distance(steps, height)
-	speed = meanSpeed(steps, height, duration)
+	dist := distance(steps, height)
+	speed := meanSpeed(steps, height, duration)
 
-	// Обратите внимание на \n в самом конце строки!
 	return fmt.Sprintf("Тип тренировки: %s\nДлительность: %.2f ч.\nДистанция: %.2f км.\nСкорость: %.2f км/ч\nСожгли калорий: %.2f\n",
 		activity, duration.Hours(), dist, speed, calories), nil
 }
